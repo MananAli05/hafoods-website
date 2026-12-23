@@ -1,5 +1,4 @@
 const WHATSAPP_NUMBER = "923003915290";
-const MAX_QUANTITY = 20;
 
 const whatsappUrl = (message) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -19,29 +18,10 @@ function setupWhatsAppLinks() {
 function setupProducts() {
   document.querySelectorAll(".product").forEach((product) => {
     const size = product.dataset.size;
-    const unitPrice = Number(product.dataset.price);
-    const output = product.querySelector("output");
-    const price = product.querySelector(".price");
-    const order = product.querySelector(".order");
-    let quantity = 1;
-
-    const render = () => {
-      const total = unitPrice * quantity;
-      output.textContent = quantity;
-      price.textContent = formatPrice(total);
-      order.href = whatsappUrl(
-        `Assalam o Alaikum, I want to order HAFoods Desi Ghee ${size} x ${quantity} (${formatPrice(total)}).`
-      );
-    };
-
-    product.querySelectorAll("[data-step]").forEach((button) => {
-      button.addEventListener("click", () => {
-        quantity = Math.min(MAX_QUANTITY, Math.max(1, quantity + Number(button.dataset.step)));
-        render();
-      });
-    });
-
-    render();
+    const price = formatPrice(Number(product.dataset.price));
+    product.querySelector(".order").href = whatsappUrl(
+      `Assalam o Alaikum, I want to order HAFoods Desi Ghee ${size} (${price}).`
+    );
   });
 }
 
